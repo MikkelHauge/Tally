@@ -505,6 +505,10 @@ do
 			bar:SetWidth(BAR_WIDTH)
 			bar:SetValueStep(1)
 			bar:SetMinMaxValues(0, 1)
+			-- The template's own OnValueChanged scrolls its parent as a ScrollFrame
+			-- (SetVerticalScroll), which this panel is not: clear it before the first
+			-- SetValue, which would otherwise call a nil method. Ours is set below.
+			bar:SetScript("OnValueChanged", nil)
 			bar:SetValue(0)
 			bar:Hide()
 			bar:SetScript("OnValueChanged", function(self, value)
